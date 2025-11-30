@@ -1,0 +1,195 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+header h1 {
+    color: #4a148c; /* Violet */
+}
+
+.stats-panel {
+    background-color: #fff;
+    border: 2px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.cat {
+    cursor: pointer;
+    border: 5px solid #ffcc00; /* Cadre jaune pour le chat */
+    border-radius: 50%; /* Si l'image le permet */
+    transition: transform 0.1s ease-out;
+    
+    /* --- Les lignes cruciales pour limiter la taille : --- */
+    width: 200px; /* Fixe la largeur de l'image à 200 pixels */
+    height: 200px; /* Fixe la hauteur de l'image à 200 pixels */
+    object-fit: contain; /* S'assure que l'image s'affiche entièrement sans déformation */
+    display: block; /* Aide au centrage */
+    margin: 20px auto; /* Centre l'image horizontalement */
+}
+
+/* Effet visuel au clic */
+.cat:active {
+    transform: scale(0.95);
+}
+
+.generator-panel {
+    background-color: #e3f2fd; /* Bleu clair */
+    border: 1px solid #90caf9;
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.generator-item {
+    background-color: #fff;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.generator-item button {
+    background-color: #6a1b9a; /* Violet */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.generator-item button:hover:not(:disabled) {
+    background-color: #8e24aa;
+}
+
+.generator-item button:disabled {
+    background-color: #bdbdbd;
+    cursor: not-allowed;
+}
+
+.save-panel {
+    background-color: #fce4ec; /* Rose très clair pour la sauvegarde */
+    border: 1px solid #f8bbd0;
+    margin-top: 30px;
+}
+
+.save-panel button {
+    background-color: #d81b60; /* Rose foncé */
+    margin: 5px;
+}
+
+.save-panel button:hover {
+    background-color: #e94e77;
+}
+
+/* Style pour le bouton de réinitialisation */
+.reset-btn {
+    background-color: #e74c3c !important; /* Rouge vif */
+}
+.reset-btn:hover {
+    background-color: #c0392b !important;
+}
+
+#saveStatus {
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Style spécifique pour le panneau de crédits */
+.credits-panel {
+    background-color: #f0fff0; /* Couleur très claire/verte */
+    border: 1px solid #c8e6c9;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 0.9em;
+}
+
+.credits-panel h2 {
+    color: #388e3c; /* Vert foncé */
+}
+
+/* --- NOUVEAU: Boîte de message (Notification) --- */
+.message-box {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none; /* Ne bloque pas les clics sous la boîte */
+    z-index: 1000;
+    font-weight: bold;
+}
+
+.message-box.show {
+    opacity: 1;
+}
+
+.message-box.success {
+    background-color: #4CAF50; /* Vert */
+    color: white;
+}
+
+.message-box.error {
+    background-color: #f44336; /* Rouge */
+    color: white;
+}
+
+/* --- NOUVEAU: Modal de Confirmation (pour le reset) --- */
+.modal {
+    display: none; /* Caché par défaut */
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4); /* Fond semi-transparent */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* Centrage vertical et horizontal */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Largeur de la modale */
+    max-width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content p {
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.modal-content button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}
+
+.confirm-btn {
+    background-color: #e74c3c;
+}
+
+.cancel-btn {
+    background-color: #95a5a6;
+}

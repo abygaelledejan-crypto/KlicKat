@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klickit Cat Clicker</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles existants pour le pied de page */
+        .game-footer {
+            margin-top: 20px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.75rem; /* Rendre le texte petit */
+            color: #777; /* Rendre le texte discret */
+            border-top: 1px solid #eee;
+        }
+
+        /* NOUVEAUX Styles pour la section Cheat Codes */
+        .cheat-codes-panel {
+            background-color: #f7f3e8; /* Couleur de fond légèrement différente */
+            border: 1px solid #e0c8a8;
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden; /* Pour contenir le contenu pliable */
+        }
+        .cheat-codes-panel summary {
+            cursor: pointer;
+            padding: 15px;
+            background-color: #e0c8a8; /* Tête de section */
+            color: #4a2d1f;
+            font-weight: bold;
+            display: block;
+        }
+        .cheat-codes-panel summary h2 {
+            display: inline;
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        .cheat-content {
+            padding: 15px;
+            border-top: 1px solid #e0c8a8;
+        }
+        .cheat-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        .cheat-btn {
+            background-color: #4a2d1f;
+            color: rgb(202, 228, 153);
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+        .cheat-btn:hover {
+            background-color: #63402e;
+        }
+
+        /* Style pour le bouton du lien dans les crédits */
+        .credits-panel .link-btn {
+            display: block;
+            margin-top: 15px;
+            background-color: #63402e;
+            color: rgb(106, 235, 202);
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .credits-panel .link-btn:hover {
+            background-color: #4a2d1f;
+        }
+        
+        /* NOUVEAUX Styles pour l'affichage de plusieurs chats côte à côte */
+        .game-area {
+            display: flex; /* Utiliser flexbox pour aligner les chats */
+            justify-content: center; /* Centrer horizontalement */
+            align-items: flex-end; /* Aligner les chats en bas */
+            flex-wrap: wrap; /* Permet aux chats d'aller à la ligne si l'écran est petit */
+            min-height: 250px; /* Assurer une taille minimale pour l'aire de jeu */
+            padding-bottom: 20px;
+        }
+        .game-area .cat {
+            width: 150px; /* Taille de base */
+            height: auto;
+            cursor: pointer;
+            margin: 0 10px; /* Espace entre les chats */
+            transition: transform 0.1s;
+        }
+        .game-area .cat:active {
+            transform: scale(0.95);
+        }
+        .game-area .cosmic-cat {
+            opacity: 0.8; /* Les chats additionnels sont un peu plus discrets */
+            width: 120px; /* Un peu plus petits que le chat principal */
+            cursor: default; /* Les chats additionnels ne sont pas cliquables */
+        }
+        /* Fin des NOUVEAUX Styles */
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🐈 Klickit Cat Clicker 💰</h1>
+    </header>
+
+    <main>
+        <div class="stats-panel">
+            <p>Klickit Cats Totaux : <span id="klickitCats">0</span> KC</p>
+            <p>Production par seconde : <span id="klickitCatsPerSecond">0</span> KC/s</p>
+        </div>
+
+        <div class="game-area">
+            <!-- Le chat principal, qui reste cliquable -->
+            <img src="https://www.site.ac-aix-marseille.fr/clg-boudon/spip/sites/www.site/clg-boudon/spip/IMG/png/chat_1_klickac.png" alt="Chat à cliquer" id="catClicker" class="cat">
+            <!-- Les autres chats cosmiques seront ajoutés dynamiquement ici -->
+        </div>
+
+        <div id="generators" class="generator-panel">
+            <h2>🛒 Générateurs et Améliorations</h2>
+        </div>
+        
+        <!-- Boîte de dialogue de réinitialisation (cachée par défaut) -->
+        <div id="resetModal" class="modal">
+            <div class="modal-content">
+                <p>Êtes-vous sûr de vouloir réinitialiser le jeu ?</p>
+                <p>Toutes les progrès seront perdus !</p>
+                <button id="confirmResetBtn" class="confirm-btn">Oui, réinitialiser</button>
+                <button id="cancelResetBtn" class="cancel-btn">Annuler</button>
+            </div>
+        </div>
+
+        <div class="generator-panel save-panel">
+            <h2>💾 Sauvegarde du Jeu</h2>
+            <button onclick="exportGame()">Exporter la Sauvegarde</button>
+            <input type="file" id="importFile" accept=".txt" style="display:none;" onchange="handleImport(event)">
+            <button onclick="document.getElementById('importFile').click()">Importer la Sauvegarde</button>
+            <button onclick="showResetModal()" class="reset-btn">Réinitialiser le Jeu</button>
+            <p id="saveStatus">Sauvegarde : Jamais</p>
+        </div>
+
+        <div class="generator-panel credits-panel">
+            <h2>⭐ Crédits</h2>
+            <p>Idée Originale et Conception : Dejan Pavlovic</p>
+            <p>Développement Front-end (HTML/CSS/JS) : Dejan pavlovic avec l'aide de Gemini</p>
+            <p>Inspiré par : Cookie Clicker et Julien (l'informaticien de mon colleges)</p>
+            <!-- NOUVEAU: Bouton pour voir le code -->
+            <a href="https://kdrive.infomaniak.com/app/share/1222528/f9ef686e-e56a-4fc1-beaf-bca122e83c1c" target="_blank" class="link-btn">
+                Voir le Code du Jeu (KDrive)
+            </a>
+        </div>
+
+        <!-- Section Pliable Codes de Triche -->
+        <details id="cheatCodesPanel" class="cheat-codes-panel">
+            <summary>
+                <h2>🤫 Codes de Triche (Cheat Codes)</h2>
+            </summary>
+            <div class="cheat-content">
+                <p>Entrez un code secret pour obtenir des Klickat instantanément !</p>
+                <!-- NOTE: Le code "GIMME1000KC" donne 1000 KC -->
+                <input type="text" id="cheatCodeInput" placeholder="Exemple : GIMME1000KC" class="cheat-input">
+                <button onclick="applyCheatCode()" class="cheat-btn">Appliquer le Code</button>
+            </div>
+        </details>
+
+    </main>
+    
+    <footer class="game-footer">
+        <p>© 2025 KlicKat Clicker | Développé avec amour pour les chats (et pour les furet).</p>
+    </footer>
+
+    <!-- Zone pour les messages de notification -->
+    <div id="messageBox" class="message-box"></div>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
